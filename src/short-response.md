@@ -15,12 +15,16 @@ For example, a `Notification` and an `EmailNotification` have an inheritance rel
 
 ### Response 1
 
-1. Your response...
-2. Your response...
-3. Your response...
-4. Your response...
-5. Your response...
-6. Your response...
+1. **Composition:**  A house *has* rooms; rooms are parts of a house, not types of houses.
+2. **Inheritance:**  A bicycle *is a* type of vehicle.
+
+3. **Composition:** A school *has* teachers; teachers exist independently of a school.
+
+4. **Inheritance:**  A penguin *is a* type of bird.
+
+5. **Composition:**  An order *has* order items; items belong to an order.
+
+6. **Inheritance:**  A checking account *is a* type of bank account.
 
 ---
 
@@ -34,9 +38,11 @@ b) In the `Library` class from Problem 2, the `books` and `checkedOut` arrays ar
 
 ### Response 2
 
-a) Your response...
+a) Making a property private protects the internal state of an object. It prevents outside code from modifying data in unsafe or unintended ways and ensures changes go through controlled methods.
 
-b) Your response...
+b) The `name` property is public because it’s safe and useful to read directly. The `books` and `checkedOut` arrays are private because they represent internal state that must stay consistent.
+If they were public, external code could accidentally remove books without proper tracking or mark books as checked out without validation. Keeping them private ensures all changes happen through controlled methods.
+
 
 ---
 
@@ -80,12 +86,50 @@ c) Explain why the `withdraw` method in the original code has a logic flaw, and 
 
 ### Response 3
 
-a) Your response...
-
-b) Your rewritten class...
+a) The following properties should be private:
+- `balance`: to prevent any unauthorized changes to the account balance.
+- `transactions`: to prevent deletion or tampering with transaction history.
+These properties should only be modified through specific class methods.
+b)Rewritten class...
 
 ```js
-// Write your fixed BankAccount class here
+class BankAccount {
+  #balance;
+  #transactions;
+
+  constructor(ownerName, initialBalance) {
+    this.ownerName = ownerName;
+    this.#balance = initialBalance;
+    this.#transactions = [];
+  }
+
+  get balance() {
+    return this.#balance;
+  }
+
+  get transactions() {
+    return [...this.#transactions]; 
+  }
+
+  deposit(amount) {
+    if (amount <= 0) {
+      throw new Error("Deposit amount must be positive");
+    }
+    this.#balance += amount;
+    this.#transactions.push({ type: 'deposit', amount });
+  }
+
+  withdraw(amount) {
+    if (amount <= 0) {
+      throw new Error("Withdrawal amount must be positive");
+    }
+    if (amount > this.#balance) {
+      throw new Error("Insufficient funds");
+    }
+    this.#balance -= amount;
+    this.#transactions.push({ type: 'withdrawal', amount });
+  }
+}
 ```
 
-c) Your response...
+c) The original `withdraw` method has a logic flaw because it allows withdrawing more money than the account balance. It also allows to withdraw negative amounts. The rewritten version fixes this by validating the amount and checking for sufficient funds before completing the withdrawal.
